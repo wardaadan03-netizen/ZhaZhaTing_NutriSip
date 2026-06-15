@@ -1,0 +1,28 @@
+{
+  "family": "nutrisip-api",
+  "taskRoleArn": "arn:aws:iam::account-id:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::account-id:role/ecsExecutionRole",
+  "networkMode": "awsvpc",
+  "containerDefinitions": [
+    {
+      "name": "nutrisip-api",
+      "image": "nutrisip:latest",
+      "cpu": 512,
+      "memory": 1024,
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "API_PORT", "value": "8000"}
+      ]
+    }
+  ],
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024"
+}

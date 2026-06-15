@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSip - Global Healthy Beverage & Soup Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        .status {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍜 NutriSip</h1>
+        <p>Global Healthy Beverage & Soup Recommender</p>
+        <button class="btn" onclick="window.location.href='/'">Launch App</button>
+        <div class="status">
+            <span id="statusText">Loading...</span>
+        </div>
+    </div>
+    <script>
+        fetch('/api/statistics')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('statusText').innerHTML = 
+                    `📊 ${data.total_items.toLocaleString()} items • ${data.categories} categories • ${data.countries} countries`;
+            })
+            .catch(() => {
+                document.getElementById('statusText').innerHTML = '🚀 Ready to explore!';
+            });
+    </script>
+</body>
+</html>

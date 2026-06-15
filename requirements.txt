@@ -1,0 +1,71 @@
+# Core Data Science
+pandas
+numpy
+scikit-learn
+scipy
+
+# Deep Learning (optional, for advanced features)
+torch
+torchvision
+transformers
+
+# API
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+
+# Visualization
+streamlit
+matplotlib
+plotly
+seaborn
+
+# Image/GIF Processing
+Pillow
+imageio
+imageio-ffmpeg
+moviepy
+opencv-python
+
+# Data Processing
+tqdm
+joblib
+pyarrow
+
+# ML Models
+lightgbm
+xgboost
+catboost
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+redis
+
+# Caching
+cachetools
+
+# Utils
+python-dotenv
+loguru
+pyyaml
+click
+
+# Testing
+pytest
+pytest-cov
+pytest-asyncio
+httpx
+
+# Monitoring
+prometheus-client
+
+# Cloud SDKs (optional)
+boto3
+google-cloud-storage
+
+# Documentation
+mkdocs
+mkdocstrings-python

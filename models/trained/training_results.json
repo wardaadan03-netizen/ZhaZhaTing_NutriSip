@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-06-14T18:26:54.699012",
+  "train_size": 6999,
+  "val_size": 1501,
+  "test_size": 1500,
+  "health_predictor_rmse": 22.742244198338295,
+  "category_accuracy": 0.956,
+  "models": [
+    "content_based",
+    "hybrid_recommender",
+    "health_scorer",
+    "allergy_filter",
+    "health_predictor",
+    "category_classifier"
+  ]
+}

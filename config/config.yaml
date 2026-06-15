@@ -1,0 +1,95 @@
+# NutriSip Main Configuration
+
+# Application Settings
+app:
+  name: "NutriSip"
+  version: "1.0.0"
+  environment: "development"  # development, staging, production
+  debug: true
+  secret_key: "your-secret-key-here-change-in-production"
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  rate_limit: 100  # requests per minute
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5000"
+    - "http://localhost:8000"
+    - "http://localhost:8501"
+
+# Data Settings
+data:
+  raw_path: "data/raw/"
+  processed_path: "data/processed/"
+  external_path: "data/external/"
+  images_path: "data/images/"
+  gifs_path: "data/gifs/"
+  cache_path: "data/cache/"
+  
+  dataset:
+    filename: "nutrisip_dataset_80k_rows_400_cols.csv"
+    target_rows: 80000
+    random_seed: 42
+
+# Model Settings
+models:
+  content_based:
+    similarity_metric: "cosine"
+    features:
+      - "health_score"
+      - "calories_per_serving"
+      - "sugar_g_per_serving"
+      - "protein_g"
+      - "price_pkr"
+      - "preparation_time_minutes"
+  
+  collaborative_filtering:
+    n_factors: 50
+    n_epochs: 20
+    learning_rate: 0.01
+    regularization: 0.02
+  
+  hybrid:
+    content_weight: 0.4
+    collab_weight: 0.3
+    context_weight: 0.2
+    popularity_weight: 0.1
+
+# Health Scoring
+health_scorer:
+  max_calories: 500
+  max_sugar_g: 30
+  min_protein_g: 3
+  max_prep_time: 45
+  healthy_threshold: 70
+  excellent_threshold: 85
+  poor_threshold: 40
+
+# Allergy Filter
+allergy_filter:
+  default_substitutes:
+    dairy: "oat milk, almond milk, coconut milk"
+    nuts: "sunflower seeds, pumpkin seeds, roasted chickpeas"
+    gluten: "rice flour, almond flour, coconut flour"
+    soy: "coconut aminos, liquid aminos"
+    eggs: "flax egg (1 tbsp flax + 3 tbsp water), chia egg"
+    shellfish: "mushrooms, jackfruit"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  rotation: "1 day"
+  retention: "30 days"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name} | {message}"
+
+# Feature Flags
+features:
+  enable_gifs: true
+  enable_animations: true
+  enable_ar_preview: false
+  enable_social_sharing: true
+  enable_user_profiles: false

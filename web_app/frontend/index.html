@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSip | AI-Powered Food Discovery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="cursor-follower"></div>
+    
+    <nav class="nav-premium">
+        <div class="nav-inner">
+            <div class="logo-area">
+                <div class="logo-mark">🍜</div>
+                <span class="logo-text">Nutri<span>Sip</span></span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item" data-page="home">Home</a>
+                <a href="#" class="nav-item" data-page="explore">Explore</a>
+                <a href="#" class="nav-item" data-page="recommendations">AI Recommendations</a>
+                <a href="#" class="nav-item" data-page="filter">Smart Filter</a>
+                <a href="#" class="nav-item" data-page="about">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-badge">
+                    <img src="https://ui-avatars.com/api/?background=2ecc71&color=fff&rounded=true&bold=true&size=40&name=U" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div class="hero-premium">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    AI-Powered Discovery Engine
+                </div>
+                <h1 class="hero-title">
+                    Discover Your<br>
+                    <span class="gradient-text">Perfect Sip</span>
+                </h1>
+                <p class="hero-desc">
+                    Global healthy beverages and soups, personalized with cutting-edge AI technology
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-gradient" onclick="showPage('recommendations')">
+                        Get AI Recommendations
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-outline" onclick="showPage('explore')">
+                        Explore Collection
+                        <i class="fas fa-compass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-premium">
+                <div class="stat-item">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalItems">0</div>
+                        <div class="stat-label">Global Items</div>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalCountries">0</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon">💚</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgHealth">0</div>
+                        <div class="stat-label">Avg Health Score</div>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgPrice">0</div>
+                        <div class="stat-label">Avg Price (PKR)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-premium">
+                <div class="section-header">
+                    <h2>Explore Categories</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="categories-premium" id="categoriesGrid"></div>
+            </div>
+
+            <div class="section-premium">
+                <div class="section-header">
+                    <h2>Trending Now</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="items-premium" id="popularItems"></div>
+            </div>
+        </div>
+
+        <!-- Explore Page -->
+        <div id="explorePage" class="page">
+            <div class="explore-header">
+                <h1>Explore <span class="gradient-text">Global Collection</span></h1>
+                <p>Discover thousands of recipes from around the world</p>
+                <div class="search-premium">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, ingredient, or cuisine...">
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+            <div class="items-premium" id="exploreGrid"></div>
+            <div class="pagination-premium" id="pagination"></div>
+        </div>
+
+        <!-- AI Recommendations Page -->
+        <div id="recommendationsPage" class="page">
+            <div class="recs-header">
+                <h1>AI <span class="gradient-text">Recommendations</span></h1>
+                <p>Personalized just for you</p>
+                <button class="btn-gradient" id="getRecsBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            
+            <div class="preferences-premium">
+                <div class="pref-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Your Preferences</h3>
+                </div>
+                <div class="pref-grid">
+                    <div class="pref-card">
+                        <label><i class="fas fa-tag"></i> Favorite Categories</label>
+                        <div class="checkbox-grid" id="categoryPrefs"></div>
+                    </div>
+                    <div class="pref-card">
+                        <label><i class="fas fa-allergies"></i> Allergies</label>
+                        <div class="checkbox-grid" id="allergyPrefs"></div>
+                    </div>
+                    <div class="pref-card">
+                        <label><i class="fas fa-rupee-sign"></i> Budget (PKR)</label>
+                        <input type="range" id="maxPrice" min="0" max="2000" value="1000">
+                        <span class="value-display" id="maxPriceValue">₨ 1000</span>
+                    </div>
+                    <div class="pref-card">
+                        <label><i class="fas fa-heartbeat"></i> Health Priority</label>
+                        <input type="range" id="minHealth" min="0" max="100" value="50">
+                        <span class="value-display" id="minHealthValue">50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="items-premium" id="recommendationsGrid"></div>
+        </div>
+
+        <!-- Smart Filter Page -->
+        <div id="filterPage" class="page">
+            <div class="filter-header">
+                <h1>Smart <span class="gradient-text">Filter System</span></h1>
+                <p>Narrow down with precision</p>
+            </div>
+            
+            <div class="filter-layout-premium">
+                <div class="filter-sidebar">
+                    <div class="filter-group">
+                        <label><i class="fas fa-utensils"></i> Category</label>
+                        <div class="chip-group" id="filterCategories">
+                            <span data-value="Soup">🍜 Soup</span>
+                            <span data-value="Tea">🍵 Tea</span>
+                            <span data-value="Coffee">☕ Coffee</span>
+                            <span data-value="Smoothie">🥤 Smoothie</span>
+                            <span data-value="Juice">🧃 Juice</span>
+                            <span data-value="Milkshake">🥛 Milkshake</span>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-globe"></i> Cuisine</label>
+                        <div class="chip-group" id="filterCuisines">
+                            <span data-value="Pakistani">🇵🇰 Pakistani</span>
+                            <span data-value="Indian">🇮🇳 Indian</span>
+                            <span data-value="Japanese">🇯🇵 Japanese</span>
+                            <span data-value="Chinese">🇨🇳 Chinese</span>
+                            <span data-value="Thai">🇹🇭 Thai</span>
+                            <span data-value="Italian">🇮🇹 Italian</span>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-chart-line"></i> Health Score</label>
+                        <div class="dual-range">
+                            <input type="range" id="healthMin" min="0" max="100" value="0">
+                            <input type="range" id="healthMax" min="0" max="100" value="100">
+                            <div class="range-values">
+                                <span id="healthMinVal">0</span> - <span id="healthMaxVal">100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-rupee-sign"></i> Price Range</label>
+                        <div class="dual-range">
+                            <input type="range" id="priceMin" min="0" max="2000" value="0">
+                            <input type="range" id="priceMax" min="0" max="2000" value="2000">
+                            <div class="range-values">
+                                <span id="priceMinVal">₨ 0</span> - <span id="priceMaxVal">₨ 2000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-clock"></i> Prep Time</label>
+                        <div class="chip-group" id="prepTimes">
+                            <span data-value="15">⚡ Quick (&lt;15m)</span>
+                            <span data-value="30">⏱️ Medium (15-30m)</span>
+                            <span data-value="60">🐌 Long (30-60m)</span>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-heartbeat"></i> Dietary</label>
+                        <div class="chip-group" id="dietary">
+                            <span data-value="dairy_free">🥛 Dairy Free</span>
+                            <span data-value="nut_free">🥜 Nut Free</span>
+                            <span data-value="gluten_free">🌾 Gluten Free</span>
+                        </div>
+                    </div>
+                    <button class="btn-gradient full" id="applyFilters">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    <button class="btn-reset" id="resetFilters">
+                        <i class="fas fa-undo-alt"></i> Reset All
+                    </button>
+                </div>
+                <div class="filter-results">
+                    <div class="results-header">
+                        <span id="resultCount">0</span> items found
+                        <select id="sortBy">
+                            <option value="health_score">Health Score ↓</option>
+                            <option value="price_pkr">Price ↑</option>
+                            <option value="price_pkr_desc">Price ↓</option>
+                        </select>
+                    </div>
+                    <div class="items-premium" id="filterResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page">
+            <div class="about-header">
+                <h1>About <span class="gradient-text">NutriSip</span></h1>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>Helping you discover healthy global beverages personalized to your needs</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">📊</div>
+                    <h3>80,000+ Recipes</h3>
+                    <p>From 40+ countries with complete nutrition data</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🤖</div>
+                    <h3>AI-Powered</h3>
+                    <p>Smart recommendations using machine learning</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-premium">
+        <p>© 2024 NutriSip — AI-Powered Food Discovery</p>
+    </footer>
+
+    <div id="loadingOverlay" class="loading-premium">
+        <div class="loader"></div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

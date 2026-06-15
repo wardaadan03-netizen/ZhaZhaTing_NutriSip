@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.pytest_cache/
+.coverage
+htmlcov/
+# Virtual Environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Data
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.parquet
+data/processed/*.npy
+data/images/
+data/gifs/
+!data/images/.gitkeep
+!data/gifs/.gitkeep
+
+# Models
+models/trained/*.pkl
+models/trained/*.npy
+models/checkpoints/
+!models/trained/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+docker-compose.override.yml
+
+# Secrets
+*.key
+*.pem
+*.crt
+
+# Build
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.build/
+
+# Mobile
+mobile_app/android/
+mobile_app/ios/
+mobile_app/.expo/
